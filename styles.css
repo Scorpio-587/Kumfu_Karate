@@ -1,0 +1,157 @@
+/* Figma design specs - Login page (node 11:5) */
+/* Frame: 1512x982px, #1D1D1D, border-radius 10px */
+/* Top bar: 1512x88px, #EAEAEA, border-radius 10px 10px 0 0 */
+/* CSIS SmartAssist: x:25, y:30, Inter 800, 36px, #1D1D1D */
+/* Google button: 653x72px, x:429, y:253, #EAEAEA, border-radius 45px */
+/* Continue with Google: Inter 400, 24px, #000000 */
+/* Google icon: 43x43px */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #0a0a0a;
+}
+
+.landing-page {
+  width: 1512px;
+  max-width: 100%;
+  height: 982px;
+  max-height: 100vh;
+  background: #1D1D1D;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.top-bar {
+  width: 100%;
+  height: 88px;
+  background: #EAEAEA;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  padding-left: 25px;
+}
+
+.logo {
+  font-family: 'Inter', sans-serif;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1.21;
+  color: #1D1D1D;
+  letter-spacing: -0.02em;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 253px;
+  padding-left: 0;
+  width: 100%;
+}
+
+.sign-in-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-message {
+  color: #E86666 !important;
+  margin-top: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  width: 100%;
+}
+
+.google-sign-in {
+  width: 653px;
+  height: 72px;
+  background: #EAEAEA;
+  border: none;
+  border-radius: 45px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.google-sign-in:hover {
+  background: #e0e0e0;
+}
+
+.google-sign-in:active {
+  transform: scale(0.98);
+}
+
+.google-icon {
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+}
+
+.google-text {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.21;
+  color: #000000;
+}
+
+/* Responsive: scale down for smaller viewports */
+@media (max-width: 1600px) {
+  .landing-page {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .content {
+    padding-top: min(253px, 25vh);
+  }
+
+  .google-sign-in {
+    width: min(653px, 90vw);
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    font-size: 28px;
+  }
+
+  .top-bar {
+    padding-left: 20px;
+  }
+
+  .google-sign-in {
+    width: min(653px, calc(100vw - 48px));
+    height: 64px;
+    gap: 16px;
+  }
+
+  .google-text {
+    font-size: 20px;
+  }
+
+  .google-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
