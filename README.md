@@ -4,7 +4,7 @@
 
 ---
 
-## 📖 Table of Contents
+##  Table of Contents
 
 * [About the Project](#about-the-project)
 * [Features](#features)
@@ -13,13 +13,12 @@
   * [Prerequisites](#prerequisites)
   * [Installation](#installation)
 * [Usage](#usage)
-* [Roadmap](#roadmap)
 
 ---
 
 ##  About the Project
 
-CSIS SmartAssist is initially deployed for the CSIS department but built to scale across the entire campus. The system acts as a single point of interaction for faculty, students, and administrative staff, addressing common queries such as TA form procedures, allocation timelines, bill forwarding, reimbursement workflows, academic policies, and lab access guidelines. By utilizing natural language interaction, it reduces manual communication overhead and significantly improves operational efficiency. 
+The CSIS SmartAssist acts as a single point of interaction for faculty, students, and administrative staff, addressing common queries such as TA form procedures, allocation timelines, bill forwarding, reimbursement workflows, academic policies, and lab access guidelines. By utilizing natural language interaction, it reduces manual communication overhead and significantly improves operational efficiency. 
 
 ---
 
@@ -30,8 +29,7 @@ CSIS SmartAssist is initially deployed for the CSIS department but built to scal
 3. **Open-Source & Local Deployment:** The system is deployed on-premise or within a private cloud using open-source LLMs, ensuring no sensitive data is sent to external services, complying with institutional security policies.
 4. **Smart Lab & Room Booking:** Integrates with Google Calendar allowing users to check availability and book specific labs or rooms using natural language. The system even suggests alternative time slots if a request is unavailable.
 5. **Approval Workflow & Notifications:** Booking requests are emailed to the CSIS office and finalized only after administrative approval via a secure link. Automated email notifications keep users informed of status changes (approval, calendar block, or rejection with remarks) in real time.
-* Feature 2: Brief description of what this feature does.
-* Feature 3: Brief description of what this feature does.
+6. **Suicide Prevention:** Will imediately inform the admin about such thing if anyone tries tallking about it to chatbot.
 
 ## Built With
 
