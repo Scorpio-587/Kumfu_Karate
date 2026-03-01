@@ -1,0 +1,51 @@
+# BITS Pilani Goa — Computer Science & Information Systems Department
+
+## Department Overview
+The Department of Computer Science & Information Systems (CSIS) is based at BITS Pilani, K.K. Birla Goa Campus.
+
+## Vision
+Our vision is to utilize our Computer Science and Engineering knowledge to improve society and the environment.
+
+## Mission
+Our mission is to conduct teaching and research, both in foundational and cutting-edge areas of Computer Science and Engineering.
+
+## Research Thrust Areas
+- Data Science: Machine Learning, Deep Learning, Data Mining, Predictive Analytics, NLP, Computer Vision, Big Data
+- Networks: Wireless Sensor Networks, VANETs, MANETs, IoT, Routing Algorithms, Network Science
+- Software: Software Engineering, Multi-core systems, Distributed development, Service-based software
+- Systems: Operating Systems, Embedded Systems, Distributed Systems, Computer Architecture, Storage Systems
+- Theory: Theoretical Computer Science, Formal Verification, Automata Theory, Real Analysis
+
+## AI Research Center
+Anuradha and Prashanth Palakurthi Centre for Artificial Intelligence Research (APPCAIR) - $1 million USD contribution.
+
+## Laboratories
+- Creative Multimedia Lab
+- Microprocessor Programming and Interfacing Lab
+- Advanced Computer Organization Lab
+- Computer Graphics Lab
+- Computer Programming Lab
+- Android Programming Lab
+- Operating Systems Lab
+- Artificial Intelligence Lab
+- Database Systems Lab
+- Data Structures & Algorithms Lab
+- IoT Lab
+- Computing Lab
+
+## Contact Information
+- CSIS Office
+- BITS, Pilani, K.K. Birla - Goa Campus
+- NH - 17B Bypass Road, Zuarinagar, Goa - 403726 India
+- Phone: 832-2580107
+- Email: csis.office@goa.bits-pilani.ac.in
+
+## Room Booking Information
+- Available rooms for booking: Room 101, Room 102, Room 103, Seminar Hall
+- Booking hours: 8:00 AM to 8:00 PM
+- Maximum booking duration: 2 hours
+- Bookings require admin approval via email
+
+## CSIS Intranet
+- Website: https://intranet.csisbitsgoa.com/
+- Quick Links: HOD Corner, Policy, Infrastructure and Facilities, Students Corner, Faculty Corner, Requisition Forms, Department Level Committee, Updates

@@ -1,0 +1,35 @@
+# Sample College Information Document
+# Replace this with your actual college documents (PDFs, text files, etc.)
+
+## Faculty Information
+- Data Structures: Prof. Sharma (Room 201)
+- Machine Learning: Prof. Gupta (Room 305)
+- Database Management: Prof. Patel (Room 102)
+- Computer Networks: Prof. Singh (Room 204)
+- Operating Systems: Prof. Kumar (Room 301)
+
+## Exam Schedule
+- Mid-semester exams: March 15-22, 2026
+- Comprehensive exams (Compre): May 1-10, 2026
+- Quiz 1: February 28, 2026
+- Quiz 2: April 15, 2026
+
+## Test Schedule
+- Test 1 (All subjects): March 5, 2026
+- Test 2 (All subjects): April 10, 2026
+
+## Room Booking Information
+- Available rooms: Room 101, Room 102, Room 103, Seminar Hall
+- Booking hours: 8:00 AM to 8:00 PM
+- Maximum booking duration: 2 hours
+- Bookings require admin approval
+
+## College Timings
+- Monday to Friday: 8:30 AM to 5:30 PM
+- Saturday: 9:00 AM to 1:00 PM
+- Library: 8:00 AM to 10:00 PM (Mon-Sat)
+
+## Important Contacts
+- Dean's Office: dean@college.edu
+- Student Affairs: studentaffairs@college.edu
+- IT Support: itsupport@college.edu

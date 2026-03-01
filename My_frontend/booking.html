@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSIS SmartAssist - Lab Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===== Booking Tracker Styles ===== */
+    .my-bookings {
+      width: 100%;
+      max-width: 520px;
+      margin-top: 32px;
+    }
+
+    .my-bookings h3 {
+      color: #eaeaea;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .booking-card {
+      background: #1f1f1f;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeInUp 0.3s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .booking-card-info {
+      flex: 1;
+    }
+
+    .booking-card-room {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: #eaeaea;
+    }
+
+    .booking-card-detail {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-top: 3px;
+    }
+
+    .booking-card-id {
+      font-family: monospace;
+      font-size: 11px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .status-approved {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .status-declined {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    .status-pending .status-dot {
+      background: #f59e0b;
+    }
+
+    .status-approved .status-dot {
+      background: #4ade80;
+      animation: none;
+    }
+
+    .status-declined .status-dot {
+      background: #f87171;
+      animation: none;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .no-bookings {
+      color: #555;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="booking-page">
+    <header class="top-bar">
+      <h1 class="logo">CSIS SmartAssist</h1>
+      <button class="back-btn" onclick="window.location.href='chat.html'">
+        <img src="public/pin-icon.svg" alt="Back" class="back-icon">
+        <span>Back to Chat</span>
+      </button>
+    </header>
+
+    <div class="booking-content">
+      <h2>Lab Booking</h2>
+      <p>Book your lab sessions here</p>
+
+      <div class="booking-form">
+        <div class="form-group">
+          <label for="lab-select">Select Lab:</label>
+          <select id="lab-select">
+            <option value="">Choose a lab...</option>
+            <option value="Room 101">Room 101</option>
+            <option value="Room 102">Room 102</option>
+            <option value="Room 103">Room 103</option>
+            <option value="Computer Lab">Computer Lab</option>
+            <option value="Physics Lab">Physics Lab</option>
+            <option value="Chemistry Lab">Chemistry Lab</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date:</label>
+          <input type="date" id="date" min="">
+        </div>
+
+        <div class="form-group">
+          <label for="start-time">Start Time:</label>
+          <input type="time" id="start-time">
+        </div>
+
+        <div class="form-group">
+          <label for="end-time">End Time:</label>
+          <input type="time" id="end-time">
+        </div>
+
+        <div id="booking-status"
+          style="display:none; margin-bottom:16px; padding:12px; border-radius:8px; font-family:'Inter',sans-serif; font-size:14px;">
+        </div>
+
+        <button class="book-btn" id="bookBtn" onclick="bookLab()">Book Lab</button>
+      </div>
+
+      <!-- Live booking tracker -->
+      <div class="my-bookings" id="myBookingsSection" style="display:none;">
+        <h3>My Booking Requests</h3>
+        <div id="bookingList"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const API_URL = "http://localhost:8000";
+
+    // booking id -> { id, room, date, start_time, end_time, intervalId }
+    const trackedBookings = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const userData = sessionStorage.getItem('user');
+      if (!userData) { window.location.href = 'index.html'; return; }
+
+      const dateInput = document.getElementById('date');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.min = today;
+
+      // Auto-load all bookings for this user from the database
+      const user = JSON.parse(userData);
+      if (user.email) loadMyBookings(user.email);
+    });
+
+    async function loadMyBookings(email) {
+      try {
+        const res = await fetch(`${API_URL}/my-bookings?email=${encodeURIComponent(email)}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const bookings = data.bookings || [];
+        if (bookings.length === 0) return;
+
+        document.getElementById('myBookingsSection').style.display = '';
+        bookings.forEach(b => {
+          renderCard(b, b.status || 'pending');
+          trackedBookings[b.id] = b;
+          // Keep polling if still pending
+          if (b.status === 'pending') {
+            const interval = setInterval(() => fetchStatus(b.id), 5000);
+            trackedBookings[b.id].intervalId = interval;
+          }
+        });
+      } catch (e) {
+        console.warn('Could not load bookings:', e);
+      }
+    }
+
+    async function bookLab() {
+      const lab = document.getElementById('lab-select').value;
+      const date = document.getElementById('date').value;
+      const startTime = document.getElementById('start-time').value;
+      const endTime = document.getElementById('end-time').value;
+
+      if (!lab || !date || !startTime || !endTime) { showStatus('Please fill in all fields.', 'error'); return; }
+      if (startTime >= endTime) { showStatus('End time must be after start time.', 'error'); return; }
+
+      const userData = sessionStorage.getItem('user');
+      const user = userData ? JSON.parse(userData) : {};
+
+      const bookBtn = document.getElementById('bookBtn');
+      bookBtn.disabled = true;
+      bookBtn.textContent = 'Booking...';
+
+      try {
+        const response = await fetch(`${API_URL}/book-room`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            room: lab, date, start_time: startTime, end_time: endTime,
+            user_email: user.email || '', user_name: user.displayName || user.email || ''
+          })
+        });
+
+        const data = await response.json();
+        if (response.ok) {
+          showStatus(`Booking submitted! Confirmation sent to ${user.email}. Waiting for admin approval.`, 'success');
+
+          // Clear form
+          document.getElementById('lab-select').value = '';
+          document.getElementById('date').value = '';
+          document.getElementById('start-time').value = '';
+          document.getElementById('end-time').value = '';
+
+          // Start tracking this booking
+          const bookingMeta = { id: data.booking_id, room: lab, date, start: startTime, end: endTime };
+          saveBooking(bookingMeta);
+          startTracking(bookingMeta);
+        } else {
+          showStatus(`Failed: ${data.detail || data.message || 'Please try again.'}`, 'error');
+        }
+      } catch (err) {
+        showStatus('Could not reach the server. Make sure backend is running on port 8000.', 'error');
+      } finally {
+        bookBtn.disabled = false;
+        bookBtn.textContent = 'Book Lab';
+      }
+    }
+
+    function saveBooking(b) {
+      const saved = sessionStorage.getItem('myBookings');
+      const list = saved ? JSON.parse(saved) : [];
+      list.unshift(b);
+      sessionStorage.setItem('myBookings', JSON.stringify(list));
+    }
+
+    function startTracking(b) {
+      trackedBookings[b.id] = b;
+      document.getElementById('myBookingsSection').style.display = '';
+      renderCard(b, 'pending');
+      // Poll every 5 seconds
+      const interval = setInterval(() => fetchStatus(b.id), 5000);
+      trackedBookings[b.id].intervalId = interval;
+      fetchStatus(b.id); // immediate first check
+    }
+
+    async function fetchStatus(bookingId) {
+      try {
+        const res = await fetch(`${API_URL}/booking/${bookingId}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const status = data.status || 'pending';
+        renderCard(trackedBookings[bookingId], status);
+        // Stop polling once decided
+        if (status === 'approved' || status === 'declined') {
+          clearInterval(trackedBookings[bookingId].intervalId);
+        }
+      } catch (_) { }
+    }
+
+    function renderCard(b, status) {
+      const list = document.getElementById('bookingList');
+      const statusLabels = { pending: 'Pending', approved: 'Approved', declined: 'Declined' };
+      const label = statusLabels[status] || status;
+
+      let card = document.getElementById(`card-${b.id}`);
+      if (!card) {
+        card = document.createElement('div');
+        card.className = 'booking-card';
+        card.id = `card-${b.id}`;
+        list.prepend(card);
+      }
+
+      card.innerHTML = `
+        <div class="booking-card-info">
+          <div class="booking-card-room">${b.room}</div>
+          <div class="booking-card-detail">${b.date} &bull; ${b.start} &ndash; ${b.end}</div>
+          <div class="booking-card-id">ID: ${b.id}</div>
+        </div>
+        <div class="status-badge status-${status}">
+          <span class="status-dot"></span>${label}
+        </div>`;
+    }
+
+    function showStatus(message, type) {
+      const statusDiv = document.getElementById('booking-status');
+      statusDiv.style.display = 'block';
+      statusDiv.textContent = message;
+      statusDiv.style.background = type === 'success' ? 'rgba(34,197,94,0.15)' : 'rgba(239,68,68,0.15)';
+      statusDiv.style.color = type === 'success' ? '#4ade80' : '#f87171';
+      statusDiv.style.border = `1px solid ${type === 'success' ? '#16a34a' : '#dc2626'}`;
+    }
+  </script>
+</body>
+
+</html>
