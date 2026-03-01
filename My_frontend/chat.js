@@ -195,69 +195,82 @@ function initLogoutButton() {
     });
 }
 
-// ===== Mic =====
+// ===== Mic (Backend Transcription) =====
 function initMicButton() {
     const micBtn = document.getElementById('micBtn');
     const queryInput = document.getElementById('queryInput');
     if (!micBtn || !queryInput) return;
 
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-        micBtn.addEventListener('click', () => {
-            alert('Speech recognition is not supported in this browser. Try Google Chrome or Edge.');
-        });
-        return;
-    }
+    let isRecording = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
 
-    const recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = 'en-US';
-    let isListening = false;
-
-    recognition.onstart = () => {
-        isListening = true;
-        micBtn.classList.add('listening');
-        queryInput.placeholder = 'Listening...';
-    };
-
-    recognition.onend = () => {
-        isListening = false;
-        micBtn.classList.remove('listening');
-        queryInput.placeholder = 'Ask your query here!';
-    };
-
-    recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        const current = queryInput.value.trim();
-        queryInput.value = current ? current + ' ' + transcript : transcript;
-    };
-
-    recognition.onerror = (event) => {
-        isListening = false;
-        micBtn.classList.remove('listening');
-        queryInput.placeholder = 'Ask your query here!';
-
-        if (event.error === 'not-allowed') {
-            alert('Microphone permission was denied. Please allow microphone access in your browser settings (click the lock icon in the URL bar).');
-        } else if (event.error === 'no-speech') {
-            // Just silently fail if no speech was detected
+    micBtn.addEventListener('click', async () => {
+        if (isRecording && mediaRecorder) {
+            // Stop recording
+            isRecording = false;
+            mediaRecorder.stop();
+            micBtn.classList.remove('listening');
+            queryInput.placeholder = 'Transcribing... please wait';
+            micBtn.disabled = true; // prevent spam clicks while transcribing
         } else {
-            console.warn('Speech recognition error:', event.error);
-        }
-    };
-
-    micBtn.addEventListener('click', () => {
-        if (isListening) {
-            recognition.stop();
-        } else {
+            // Start recording
             try {
-                recognition.start();
-            } catch (e) {
-                console.warn("Could not start recognition:", e);
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        audioChunks.push(event.data);
+                    }
+                };
+
+                mediaRecorder.onstop = async () => {
+                    // Turn off the mic tracks
+                    stream.getTracks().forEach(track => track.stop());
+
+                    // Create the audio blob (webm format usually from browsers)
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+
+                    // Send to backend
+                    const formData = new FormData();
+                    formData.append('file', audioBlob, 'recording.webm');
+
+                    try {
+                        const response = await fetch(`${API_URL}/transcribe`, {
+                            method: 'POST',
+                            body: formData
+                        });
+
+                        if (!response.ok) throw new Error('Transcription failed');
+
+                        const data = await response.json();
+                        if (data.text) {
+                            const current = queryInput.value.trim();
+                            queryInput.value = current ? current + ' ' + data.text : data.text;
+                        } else if (data.error) {
+                            console.warn("Transcription error from backend:", data.error);
+                            alert("Could not transcribe audio: " + data.error);
+                        }
+                    } catch (err) {
+                        console.error("Transcribe request error:", err);
+                        alert("Error connecting to transcription service.");
+                    } finally {
+                        queryInput.placeholder = 'Ask your query here!';
+                        micBtn.disabled = false;
+                        queryInput.focus();
+                    }
+                };
+
+                mediaRecorder.start();
+                isRecording = true;
+                micBtn.classList.add('listening');
+                queryInput.placeholder = 'Recording... (Click mic to stop)';
+            } catch (err) {
+                console.warn("Could not start recording:", err);
+                alert('Microphone permission denied or not available. Please check your browser settings.');
             }
         }
     });
 }
-
-

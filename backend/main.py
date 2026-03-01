@@ -4,7 +4,7 @@ All routes: chat, booking, OAuth, webhooks.
 """
 import os
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, File, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -14,6 +14,7 @@ from rag_engine import RAGEngine
 from booking import BookingManager
 from auth import get_auth_flow, store_credentials, get_credentials, validate_email
 from database import BookingStatus
+from groq import Groq
 
 load_dotenv()
 
@@ -114,6 +115,34 @@ async def chat(msg: ChatMessage):
         # Answer using RAG (document-based Q&A)
         answer = rag.ask(msg.message)
         return ChatResponse(reply=answer, intent="question")
+
+
+# =====================
+# Audio Transcription Endpoint
+# =====================
+@app.post("/transcribe")
+async def transcribe_audio(file: UploadFile = File(...)):
+    """Accepts an audio file upload and returns the transcribed text using Groq Whisper."""
+    try:
+        # Read the file bytes directly
+        audio_data = await file.read()
+        
+        # Initialize the raw Groq client
+        # It automatically picks up GROQ_API_KEY from environment
+        client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+        
+        # Use whisper-large-v3 for transcription
+        transcription = client.audio.transcriptions.create(
+            file=(file.filename, audio_data),
+            model="whisper-large-v3",
+            response_format="json",
+            language="en"
+        )
+        
+        return {"text": transcription.text.strip()}
+    except Exception as e:
+        print(f"[Error Transcribing Audio]: {e}")
+        return JSONResponse({"error": str(e)}, status_code=500)
 
 
 # =====================
