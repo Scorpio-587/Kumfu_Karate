@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "csis-doc-reader",
+  "private_key_id": "93abeefc500788572c08ab0ef9de48c92b45bcc2",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC8kfVu0HfmW2vn\nIvl4PKADT6nHNdzHl4/ezbxbx539RK2X/UZvORwqesPH6xak8KPUNgnW8jymv3UY\n59KQ/7ymOoPlzoiIcEFNkApkZHxUANjKBuscUVI+B8RtzY7AdSpUjbbRPD7VrqIK\nJs82hnlBGZ4Lmtosfq6bT+8OLEtScVtuoJGF7vYWOpDNLiL9mzOm7qjhbKxsmgbx\n5fOswA9EcmYDI4IneYrJMBAjyQ7b5I//9N+gT8d050ie3LXwq2uWGXTEj6RHKc8l\nclfsxuLJpHTXa+solwt5ppDxUocExGNtSx/6tVaI0TrwQzFcC2QuD9sBqH+wHVCH\ngKcWpmjdAgMBAAECggEABGyCLwbaAT/80I/b/Wuir2EzkPZdBxuxpt75v8d3l+UA\nE5RADkTvObnmlO6ZeeYhWc2ovm+xZ5IPS7XIlVlCkj3GMWJ+hoDnr0ulSsSmvAvH\nCjpOUrw/qy/gdlj/s9kr1I78jn0U1kuCBq3xZ4yRFKtmr0wDOU8BhqhB6fm1DKqM\n1O2EFilXVPeU+qiFKaPiH1NPTgSkr332vu6Nn5j4WF6MNnNReLkpNsR2NUWzC78s\ny6jHcDRCnFV2FQN+RF/zB80O7aE6kyzLP19TvM+BOySq6mq/jp8zi7cbHSYdbZkh\nsA4tBXXaPd1eP7s6B+wFETpkEoiCfDmyH+c/PrNwawKBgQDceF9XIzlatROC1YwS\nOSplOf2n2wC7F/yfXBPr7feTYG/hxaCFI4GmaRUsVLIjtg28LVHVocU6scCFiNw4\nh7PGL71XFFOfRSNrQxech3yqBHfuw1Mf8kIrHPaP0T+6aVClPK/cZTHvc+IDMlSm\n1LUavU9qPOAYQOArMEZtzkMjKwKBgQDa9YfoGmAbs+tfLmm70tXp8n0twpRz2OCh\n9lfOm/fdJ+DJLFtKRDeB0SHNypv8ToM8P5nyxRBzMDMY7Ee09gskkThHiGnwyy8H\nsk451SPrPOg/TNjxnPAyYRMaTuf+sIFD8dtwRIeyuMGTorZitZ3iqokccm7SX86c\ntSg3dbrAFwKBgG6fp5cdgYXWHfgkFqh+LpukQXacGP3Hx2Ze2VAkk3lLhlgOxcCI\nVGGfkJQx20C39KRbSRicl04gKq3WQknLLZVgFu0+scbU9jS38X0FLrRQka0oLOl2\nsWTYn48CO6vZdDG1BbjcvfWce+eGtZsQV98W5mY0LW19//0rt+sY9+8JAoGBALXy\nj/Psbu62TKF0VQJxybY0/ZZX+bpmfwu3Q/H5IzgQWjdxd464LxPd7+QtN/+qUl1v\nUIMvBGNjqyJLva5/QnUpg4XVsosYnEUeAukF12oz2542QpRL4EFM723OIfQ/Qbtv\nL/UTzVtTMfB3pm1SFBf1tCgCY1rHqE4KL5geaYgTAoGAWK4PD7KiyK27qtZz0eAx\neiAGTVhToAi0BNjrr+PMhNv+nsObzq75GX9A6WQVZsQsx0LTMGhpSuOu0kTUtaJl\nwJvcXqMw+mXLihSPSZ8tNVYyKukXEzh2/SD2QRox1ULkY92yU4OCuCkWDncLjiuJ\nVK1W5l1PnIGnPgHXOjJFHYY=\n-----END PRIVATE KEY-----\n",
+  "client_email": "csis-doc-bot@csis-doc-reader.iam.gserviceaccount.com",
+  "client_id": "103399718954134178686",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/csis-doc-bot%40csis-doc-reader.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}

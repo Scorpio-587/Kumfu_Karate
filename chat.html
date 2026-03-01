@@ -10,14 +10,61 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="landing-page">
-    <header class="top-bar">
-      <h1 class="logo">CSIS  SmartAssist</h1>
-    </header>
+  <main class="chat-page">
+    <aside class="sidebar">
+      <div class="user-profile">
+        <div class="user-avatar" id="userAvatar">
+          <span class="user-initials" id="userInitials">JD</span>
+        </div>
+        <div class="user-email-wrap">
+          <span class="user-email" id="userEmail">f20xxxxxx@goa.bits-pilani.ac.in</span>
+          <span class="user-email-underline"></span>
+        </div>
+      </div>
 
-    <div class="content">
-      <p style="color: #EAEAEA; font-size: 24px;">Welcome! Screen 2 placeholder – send your design and we'll build it here.</p>
-    </div>
+      <div class="sidebar-item settings-item">
+        <img src="public/settings-icon.svg" alt="" class="feature-icon">
+        <span>Settings</span>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="features-section">
+        <p class="features-label">Features -</p>
+        <div class="feature-item">
+          <img src="public/new-chat-icon.svg" alt="" class="feature-icon feature-icon-lg">
+          <span>New Chat</span>
+        </div>
+        <div class="feature-item" id="labBookingBtn">
+          <img src="public/lab-booking-icon.svg" alt="" class="feature-icon feature-icon-sm">
+          <span>Lab Booking</span>
+        </div>
+      </div>
+    </aside>
+
+    <section class="dashboard">
+      <div class="smart-assist-btn">CSIS SmartAssist</div>
+      <h2 class="greeting">Hello!</h2>
+      <p class="subtitle">I am here to help you resolve your queries!</p>
+
+      <div class="query-row">
+        <img src="public/chat-icon.svg" alt="" class="query-chat-icon query-chat-icon-outline">
+        <div class="query-bar">
+          <input type="file" id="fileInput" style="display: none;" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png">
+          <div class="paperclip-wrapper">
+            <img src="public/paperclip-icon.svg" alt="" class="query-icon query-icon-left" id="paperclipBtn">
+            <span class="add-files-tooltip">Add files</span>
+          </div>
+          <input type="text" class="query-input" id="queryInput" placeholder="Ask your query here!">
+          <div class="mic-btn-wrap">
+            <button type="button" class="mic-btn" id="micBtn" aria-label="Dictate">
+              <img src="public/mic-icon.svg" alt="" class="query-icon mic-icon">
+            </button>
+            <span class="dictate-tooltip">Dictate</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
