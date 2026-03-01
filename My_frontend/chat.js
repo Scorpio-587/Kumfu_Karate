@@ -44,7 +44,7 @@ function loadUserProfile() {
     const initialsEl = document.getElementById('userInitials');
     const avatarEl = document.getElementById('userAvatar');
 
-    if (emailEl) emailEl.textContent = user.email || 'f20xxxxxx@goa.bits-pilani.ac.in';
+    if (emailEl) emailEl.textContent = user.email || 'student@goa.bits-pilani.ac.in';
 
     if (user.photoURL && avatarEl) {
         avatarEl.innerHTML = `<img src="${user.photoURL}" alt="">`;
